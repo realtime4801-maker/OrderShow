@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RealTime - Pendaftaran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Menggunakan font Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Mencegah scroll bar dari animasi */
+        }
+
+        /* Animasi Latar Belakang Bintang Bergerak */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: #000;
+        }
+
+        @keyframes move-stars {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100vh); }
+        }
+
+        .stars {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 5px white, 0 0 10px white;
+            animation: move-stars 50s linear infinite;
+        }
+        
+        .stars-medium {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white, 0 0 15px white;
+            animation: move-stars 30s linear infinite;
+        }
+
+        .stars-large {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 15px white, 0 0 20px white;
+            animation: move-stars 20s linear infinite;
+        }
+
+        /* Gaya untuk form card */
+        .space-card {
+            background-color: rgba(17, 24, 39, 0.7); /* bg-gray-900/70 */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.5); /* border-purple-500/50 */
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3); /* shadow-purple-500/30 */
+            border-radius: 0.75rem; /* rounded-xl */
+        }
+
+        /* Ikon WhatsApp */
+        .whatsapp-fab {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: transform 0.2s ease-in-out;
+        }
+        .whatsapp-fab:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="text-gray-100">
+
+    <!-- Latar Belakang Bintang -->
+    <div class="stars-container" id="star-field"></div>
+
+    <!-- Konten Utama -->
+    <div class="min-h-screen w-full flex items-center justify-center p-4 relative">
+
+        <!-- Halaman 1: Registrasi -->
+        <div id="page-register" class="space-card w-full max-w-md p-8">
+            <h1 class="text-4xl font-bold text-center mb-2 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-cyan-300">
+                RealTime
+            </h1>
+            <p class="text-center text-gray-300 mb-6">Registrasi Akun</p>
+            
+            <form id="register-form" class="space-y-4">
+                <div>
+                    <label for="nickname" class="block text-sm font-medium text-purple-300">Nama Panggilan</label>
+                    <input type="text" id="nickname" name="nickname" required
+                           class="w-full px-3 py-2 mt-1 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-purple-500">
+                </div>
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-purple-300">Nomer HP</label>
+                    <input type="tel" id="phone" name="phone" required
+                           class="w-full px-3 py-2 mt-1 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                           placeholder="Contoh: 08123456789">
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-purple-300">Email</label>
+                    <input type="email" id="email" name="email" required
+                           class="w-full px-3 py-2 mt-1 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-purple-500">
+                </div>
+                <button type="submit"
+                        class="w-full py-3 mt-4 font-semibold bg-gradient-to-r from-purple-600 to-indigo-600 rounded-md shadow-lg hover:from-purple-700 hover:to-indigo-700 transition duration-200">
+                    Lanjut ke Pembayaran
+                </button>
+            </form>
+        </div>
+
+        <!-- Halaman 2: Pembayaran -->
+        <div id="page-payment" class="space-card w-full max-w-md p-8 hidden">
+            
+            <!-- Tombol Kembali -->
+            <button id="btn-back" class="absolute top-4 left-4 text-purple-300 hover:text-purple-100 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+
+            <h1 class="text-3xl font-bold text-center mb-6 text-purple-300">
+                Halaman Pembayaran
+            </h1>
+            
+            <div class="space-y-6">
+                <!-- Button 1: Google Form -->
+                <a id="btn-order-show" href="https://docs.google.com/forms/d/1UsB-uZWr1U8P0PvUHCjwaoV-Dvo4b6btRtEqaZAo1ac/viewform" target="_blank"
+                   class="w-full block text-center py-3 px-6 font-semibold bg-gradient-to-r from-cyan-500 to-blue-500 rounded-md shadow-lg hover:from-cyan-600 hover:to-blue-600 transition duration-200">
+                    Klik Jika Mengorder Show
+                </a>
+
+                <!-- Opsi Paket (Tersembunyi) -->
+                <div id="payment-options" class="hidden space-y-4 pt-4 border-t border-gray-700">
+                    <h3 class="text-lg font-semibold text-center text-purple-300">Pilih Paket Anda</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3 bg-gray-800 rounded-md hover:bg-gray-700 transition">
+                            <input type="radio" name="paket" value="Paket 1" class="form-radio h-5 w-5 text-purple-500 bg-gray-900 border-gray-700 focus:ring-purple-500">
+                            <span class="ml-3 text-white">Paket 1</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-gray-800 rounded-md hover:bg-gray-700 transition">
+                            <input type="radio" name="paket" value="Paket 2" class="form-radio h-5 w-5 text-purple-500 bg-gray-900 border-gray-700 focus:ring-purple-500">
+                            <span class="ml-3 text-white">Paket 2</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-gray-800 rounded-md hover:bg-gray-700 transition">
+                            <input type="radio" name="paket" value="Paket 3" class="form-radio h-5 w-5 text-purple-500 bg-gray-900 border-gray-700 focus:ring-purple-500">
+                            <span class="ml-3 text-white">Paket 3</span>
+                        </label>
+                    </div>
+
+                    <!-- Input Nama Show (Tersembunyi) -->
+                    <div id="show-name-container" class="hidden">
+                        <label for="show-name" class="block text-sm font-medium text-purple-300">Nama Show (Wajib untuk Paket 1)</label>
+                        <input type="text" id="show-name" name="show-name"
+                               class="w-full px-3 py-2 mt-1 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                </div>
+
+                <!-- Button 2: Konfirmasi Pembayaran (Disabled by default) -->
+                <div class="flex justify-center pt-4">
+                    <a id="btn-confirm-payment"
+                       class="w-3/4 text-center py-2 px-4 font-semibold bg-green-600 rounded-md shadow-lg transition duration-200 opacity-50 cursor-not-allowed">
+                        Klik Untuk Konfirmasi Pembayaran
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Ikon WhatsApp (Floating) -->
+    <a href="https://wa.me/6288809048431" target="_blank" class="whatsapp-fab" aria-label="Hubungi Admin di WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.412 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.953-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.659.994 3.56 1.516 5.578 1.518 5.446.001 9.87-4.426 9.872-9.873.001-5.446-4.424-9.87-9.87-9.87-5.447 0-9.87 4.424-9.87 9.87 0 2.06.6 3.999 1.698 5.617l-.46 1.686 1.719-.454z"/>
+        </svg>
+    </a>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // --- Kontrol Latar Belakang Bintang ---
+            const starField = document.getElementById('star-field');
+            function createStars() {
+                starField.innerHTML = ''; // Hapus bintang lama jika ada
+                const numStarsSmall = 100;
+                const numStarsMedium = 50;
+                const numStarsLarge = 25;
+
+                for (let i = 0; i < numStarsSmall; i++) {
+                    let star = document.createElement('div');
+                    star.className = 'stars';
+                    star.style.top = Math.random() * 200 + 'vh'; // Sebar bintang di area 2x tinggi layar
+                    star.style.left = Math.random() * 100 + 'vw';
+                    star.style.animationDelay = (Math.random() * 50) + 's';
+                    starField.appendChild(star);
+                }
+                for (let i = 0; i < numStarsMedium; i++) {
+                    let star = document.createElement('div');
+                    star.className = 'stars-medium';
+                    star.style.top = Math.random() * 200 + 'vh';
+                    star.style.left = Math.random() * 100 + 'vw';
+                    star.style.animationDelay = (Math.random() * 30) + 's';
+                    starField.appendChild(star);
+                }
+                 for (let i = 0; i < numStarsLarge; i++) {
+                    let star = document.createElement('div');
+                    star.className = 'stars-large';
+                    star.style.top = Math.random() * 200 + 'vh';
+                    star.style.left = Math.random() * 100 + 'vw';
+                    star.style.animationDelay = (Math.random() * 20) + 's';
+                    starField.appendChild(star);
+                }
+            }
+            createStars(); // Buat bintang saat load
+            // Opsional: Buat ulang bintang jika ukuran window berubah
+            window.addEventListener('resize', createStars);
+
+            // --- Kontrol Navigasi Halaman ---
+            const pageRegister = document.getElementById('page-register');
+            const pagePayment = document.getElementById('page-payment');
+            const registerForm = document.getElementById('register-form');
+            const btnBack = document.getElementById('btn-back');
+
+            const btnOrderShow = document.getElementById('btn-order-show');
+            const paymentOptions = document.getElementById('payment-options');
+            const showNameContainer = document.getElementById('show-name-container');
+            const inputShowName = document.getElementById('show-name');
+            const btnConfirmPayment = document.getElementById('btn-confirm-payment');
+            
+            const paketRadios = document.querySelectorAll('input[name="paket"]');
+
+            let userData = {}; // Menyimpan data dari Halaman 1
+            let selectedPackage = null;
+
+            // Pindah dari Halaman 1 ke Halaman 2
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                userData.nickname = document.getElementById('nickname').value;
+                userData.phone = document.getElementById('phone').value;
+                userData.email = document.getElementById('email').value;
+                
+                pageRegister.classList.add('hidden');
+                pagePayment.classList.remove('hidden');
+            });
+
+            // Kembali dari Halaman 2 ke Halaman 1
+            btnBack.addEventListener('click', () => {
+                pagePayment.classList.add('hidden');
+                pageRegister.classList.remove('hidden');
+            });
+
+            // Saat Button 1 (Order Show) diklik
+            btnOrderShow.addEventListener('click', () => {
+                // Tampilkan opsi paket
+                paymentOptions.classList.remove('hidden');
+            });
+
+            // Saat pilihan paket berubah
+            paketRadios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    selectedPackage = e.target.value;
+                    
+                    // Tampilkan input "Nama Show" jika Paket 1 dipilih
+                    if (selectedPackage === 'Paket 1') {
+                        showNameContainer.classList.remove('hidden');
+                        inputShowName.required = true;
+                    } else {
+                        showNameContainer.classList.add('hidden');
+                        inputShowName.required = false;
+                        inputShowName.value = ''; // Kosongkan jika paket lain dipilih
+                    }
+                    
+                    // Aktifkan Tombol 2 (Konfirmasi)
+                    btnConfirmPayment.classList.remove('opacity-50', 'cursor-not-allowed');
+                    btnConfirmPayment.dataset.enabled = "true"; // Tandai sebagai aktif
+                });
+            });
+
+            // Saat Tombol 2 (Konfirmasi Pembayaran) diklik
+            btnConfirmPayment.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Cek apakah tombol sudah aktif
+                if (btnConfirmPayment.dataset.enabled !== "true") {
+                    return; // Jangan lakukan apa-apa jika belum aktif
+                }
+
+                // Validasi jika Paket 1 dipilih tapi Nama Show kosong
+                let showName = inputShowName.value;
+                if (selectedPackage === 'Paket 1' && !showName) {
+                    alert('Harap isi Nama Show untuk Paket 1.');
+                    inputShowName.focus();
+                    return;
+                }
+
+                // Siapkan pesan WhatsApp
+                let message = `Halo Admin RealTime,\n\nSaya ingin konfirmasi pesanan:\n\n*Data Registrasi:*\n- Nama Panggilan: ${userData.nickname}\n- Nomer HP: ${userData.phone}\n- Email: ${userData.email}\n\n*Detail Pesanan:*\n- Paket: ${selectedPackage}`;
+                
+                if (selectedPackage === 'Paket 1') {
+                    message += `\n- Nama Show: ${showName}`;
+                }
+
+                message += `\n\nMohon konfirmasi dan info lanjutannya. Terima kasih.`;
+
+                // Buat link WhatsApp
+                const encodedMessage = encodeURIComponent(message);
+                const waLink = `https://wa.me/6288809048431?text=${encodedMessage}`;
+                
+                // Buka link di tab baru
+                window.open(waLink, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
